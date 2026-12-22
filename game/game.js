@@ -32,10 +32,10 @@ document.addEventListener('mousemove', (e)=> {
         basket.style.left = basketPosition + 'px'
     }
 })
+let startX, endX
 if (window.innerWidth <= 370) {
     document.addEventListener('touchstart', (e)=> {
         basket.style.transition = '1s left ease'
-        let startX, endX
         if (gameMode == "pause") {
             return
         }
@@ -49,7 +49,7 @@ if (window.innerWidth <= 370) {
 
         let change = startX - endX
 
-        let basketLeft = parseInt(window.getComputedStyle('basket').left, 10) || 0
+        let basketLeft = parseInt(window.getComputedStyle(basket).left, 10) || 0
 
         let newPosition = basketLeft - change
 
@@ -70,9 +70,12 @@ function createFallingObject(){
     object.classList.add('falling-object')
     let random = Math.floor(Math.random() * (3-0+1) + 0)
     if (random == 3) {
-        basket.classList.add('bomb')
+        object.classList.add('bomb')
     }
-    let backgrounds = []; //add falling chocolate
+    let backgrounds = ['./chocolate-bar.png', 
+                        './chocolate-milk.jpg',
+                        './cookie.jpg', 
+                        './bomb.jpg'];
 
     object.style.background = `url("${backgrounds[random]}")`
     object.style.left = Math.random() * (gamecontainer.clientWidth - 30) + 'px'
@@ -80,20 +83,20 @@ function createFallingObject(){
     object.style.backgroundPosition = 'center'
     object.style.backgroundRepeat = 'no-repeat'
     object.style.backgroundSize = 'cover'
-    gamecontainer.appendChild('object')
+    gamecontainer.appendChild(object)
 
     let fallInterval = setInterval(()=> {
-        let objectTop = parseInt(window.getComputedStyle('object').getPropertyValue('top'))
+        let objectTop = parseInt(window.getComputedStyle(object).getPropertyValue('top'))
 
         if (gameMode == "play") {
             if (score >= 100) {
-                object.style.top += objectTop + 15 + 'px'
+                object.style.top = objectTop + 15 + 'px'
             }
             else if (score >= 50) {
-                object.style.top += objectTop + 10 + 'px'
+                object.style.top = objectTop + 10 + 'px'
             }
-            else if (score >= 50) {
-                object.style.top += objectTop + 5 + 'px'
+            else {
+                object.style.top = objectTop + 5 + 'px'
             }
         }
 
@@ -124,7 +127,7 @@ function createFallingObject(){
                 object.remove()
                 clearInterval(fallInterval)
             }
-            else if(objectTop >= gamecontainer.clientHeight - object.offSetHeight) {
+            else if(objectTop >= gamecontainer.clientHeight - object.offsetHeight) {
                 object.remove()
                 clearInterval(fallInterval)
             }
