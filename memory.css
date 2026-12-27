@@ -13,6 +13,12 @@ body {
     background-color: #c78752;
 }
 
+.top-right {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+}
+
 .container {
     position: relative;
     display: flex;
