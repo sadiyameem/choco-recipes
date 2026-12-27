@@ -1,8 +1,8 @@
 # Chocolate Recipes
 
 # Description
-- This is where you can find recipes to different chocolate desserts and you can play a game.
-- It includes 4 chocolate desserts and a game where you catch the falling chocolate items and avoid the bomb which can make you lose points.
+- This is where you can find recipes to different chocolate desserts and you can play games in between recipes.
+- It includes 6 chocolate desserts and two games where you catch the falling chocolate items and avoid the bomb which can make you lose points and play a game that test your memory on chocolate items.
 
  # Features
  - Welcome page
@@ -12,17 +12,17 @@
  - Nutrition labels for each recipe
  - Images
  - Navigation between pages
- - A game
+ - Games
 
 # Tools
 - HTML
 - CSS
 - JavaScript
-- https://pixabay.com/ and Google for the images
-- https://www.allrecipes.com/
+- https://www.allrecipes.com/ --> For recipes and images
 
 # Note
 - The play button is actual a pause button and the pause button starts the game.
 
 # Image
-<img width="1444" height="1274" alt="Screenshot 2026-12-22 at 5 20 07 PM" src="https://github.com/user-attachments/assets/9fa4dca4-a0ed-4949-87a9-901098e3a4e9" />
+<img width="1410" height="1390" alt="Screenshot 2026-12-27 at 12 21 44 PM" src="https://github.com/user-attachments/assets/daa47aa9-8d9e-42ba-b2ef-3f71e6513337" />
+
