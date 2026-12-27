@@ -36,11 +36,16 @@ h1 {
     color: black;
     background: #FBF3E1;
     border: none;
-    font-size: 50x;
+    font-size: 15px;
     letter-spacing: 1px;
     text-transform: uppercase;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: bold;
+}
+
+.reset:focus {
+    color: #FBF3E1;
+    background: black;
 }
 
 .game {
@@ -61,10 +66,24 @@ h1 {
     align-items: center;
     font-size: 30px;
     background: #490206;
+    transform: rotateY(180deg);
+    transition: 0.25s;
+}
+
+.item.boxOpen {
+    transform: rotateY(0deg);
 }
 
 .item::after {
     background: #490206;
     content: '';
     position: absolute;
+    inset: 0;
+    transition: 0.25s;
+    transform: rotateY(0deg);
+    backface-visibility: hidden;
+}
+
+.boxOpen:after,.boxMatch:after {
+    transform: rotateY(180deg);
 }
