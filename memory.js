@@ -19,7 +19,7 @@ for (var i =0; i<emojis.length; i++){
                     document.querySelectorAll('.boxOpen')[0].classList.remove('boxOpen')
 
                     if(document.querySelectorAll('.boxMatch').length == emojis.length){
-                        alert('Winner')
+                        alert('Winner! 🏆')
                     }
                 } else {
                     document.querySelectorAll('.boxOpen')[1].classList.remove('boxOpen')
